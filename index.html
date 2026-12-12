@@ -8,29 +8,30 @@
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;min-height:100vh;padding:20px;
- display:flex;align-items:center;justify-content:center;
- font-family:Arial,sans-serif;color:white;
+ margin:0;min-height:100vh;color:white;
+ font-family:Arial,sans-serif;
  background:radial-gradient(circle at top,#54206f,#190d2b 65%,#090611);
+ display:flex;justify-content:center;align-items:center;
+ padding:20px;overflow-x:hidden
 }
 body:before,body:after{
  content:"❤";position:fixed;color:#ff5ca8;
- opacity:.10;font-size:150px;z-index:-1
+ opacity:.12;font-size:150px;z-index:-1
 }
-body:before{top:5%;left:5%}
-body:after{bottom:5%;right:5%}
+body:before{top:5%;left:5%;transform:rotate(-20deg)}
+body:after{bottom:5%;right:5%;transform:rotate(20deg)}
 .card{
  width:100%;max-width:520px;padding:28px 22px;
  border:1px solid #ffffff25;border-radius:25px;
- background:#170e27ee;box-shadow:0 0 45px #d22c8a30;
+ background:#170e27dd;box-shadow:0 0 45px #d22c8a30;
  text-align:center
 }
-h1{color:#ff8fc5;font-size:32px}
+h1{color:#ff8fc5;font-size:32px;margin:5px 0 15px}
 p{line-height:1.5;color:#f5d9e9}
-.top{display:flex;justify-content:space-between;align-items:center}
-.heart{font-size:19px;color:#ff6ba9;font-weight:bold}
-.progress{height:8px;background:#ffffff20;border-radius:20px;overflow:hidden;margin:18px 0 25px}
-.bar{height:100%;width:100%;background:linear-gradient(90deg,#ff4e9b,#ff9bc9);transition:width .4s}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.heart{font-size:20px;color:#ff6ba9;font-weight:bold}
+.progress{height:8px;background:#ffffff20;border-radius:20px;overflow:hidden;margin:15px 0 25px}
+.bar{height:100%;width:100%;background:linear-gradient(90deg,#ff4e9b,#ff9bc9);transition:width .3s}
 .question{font-size:21px;line-height:1.4;margin:25px 0}
 .answers{display:grid;gap:12px}
 button{
@@ -39,17 +40,17 @@ button{
  transition:.2s
 }
 .answer{background:#ffffff12;color:white;border:1px solid #ffffff25}
-.answer:hover{background:#713568}
-.answer:disabled{opacity:1}
+.answer:active{transform:scale(.97)}
+.answer:hover{background:#8c3470}
 .mainbtn{background:linear-gradient(90deg,#ff4e9b,#a94bdf);color:white;width:100%;margin-top:18px}
 .small{font-size:13px;color:#c9a9c2}
 .hidden{display:none!important}
+#dead{background:radial-gradient(circle,#3b0c1b,#10040b)}
 .broken{font-size:85px;animation:shake .5s infinite}
 @keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
 </style>
 </head>
 <body>
-
 <div class="card" id="start">
  <h1>Lover ❤️</h1>
  <p>Проверим, насколько хорошо ты знаешь Баху?</p>
@@ -72,7 +73,7 @@ button{
  <div class="broken">💔</div>
  <h1>Ты не любишь Баху</h1>
  <p>Сердечки закончились...</p>
- <button class="mainbtn" onclick="begin()">Начать заново ❤️</button>
+ <button class="mainbtn" onclick="restart()">Начать заново ❤️</button>
 </div>
 
 <div class="card hidden" id="finish">
@@ -80,26 +81,26 @@ button{
  <h1>Ты прошла тест!</h1>
  <p>Карина, ты прошла проверку Бахи ❤️</p>
  <p>Баха очень дорожит тобой. Пусть впереди будет ещё много счастливых моментов вместе.</p>
- <button class="mainbtn" onclick="begin()">Сыграть ещё раз ❤️</button>
+ <button class="mainbtn" onclick="restart()">Сыграть ещё раз ❤️</button>
 </div>
 
 <script>
-const personal=[
-{q:"Как зовут парня, который создал этот тест?",a:["Баха ❤️","Артём","Максим","Даня"],correct:0},
-{q:"Как зовут девушку, для которой этот тест?",a:["Карина ❤️","Алина","София","Аня"],correct:0},
-{q:"Где вы познакомились?",a:["В анонимном чате ❤️","В школе","На улице","На концерте"],correct:0},
-{q:"Когда вы познакомились?",a:["14.11.26 ❤️","01.01.26","20.10.26","25.12.26"],correct:0},
-{q:"Когда вы начали встречаться?",a:["14.11.26 ❤️","01.12.26","20.10.26","25.11.26"],correct:0},
-{q:"Как Карина называет Баху?",a:["Зайка и зяка ❤️","Капитан","Босс","Профессор"],correct:0},
-{q:"Как Баха называет Карину?",a:["Солнышко, милая, любимая ❤️","Начальница","Профессор","Генерал"],correct:0},
-{q:"Что вам нравится делать вместе?",a:["Разговаривать и смотреть ужастики ❤️","Играть в шахматы","Готовить","Гулять по магазинам"],correct:0},
-{q:"Сколько могут длиться ваши разговоры?",a:["10–11 часов ❤️","5 минут","Полчаса","Один час"],correct:0},
-{q:"О чём мечтает Баха?",a:["Встретиться и обнять Карину ❤️","Поехать в космос","Выиграть миллион","Купить машину"],correct:0},
-{q:"Что помогает вам быть ближе?",a:["Искреннее общение ❤️","Общие секреты","Постоянные сюрпризы","Совместные игры"],correct:0},
-{q:"Что важно помнить в ваших отношениях?",a:["Уважать и ценить друг друга ❤️","Всегда соглашаться","Никогда не спорить","Всегда быть онлайн"],correct:0}
+const personal = [
+ {q:"Как зовут парня, который создал этот тест?",a:["Баха ❤️","Артём","Максим","Даня"],correct:0},
+ {q:"Как зовут девушку, для которой этот тест?",a:["Карина ❤️","Алина","София","Аня"],correct:0},
+ {q:"Где вы познакомились?",a:["В анонимном чате ❤️","В школе","На улице","На концерте"],correct:0},
+ {q:"Когда вы познакомились?",a:["14.11.26 ❤️","01.01.26","20.10.26","25.12.26"],correct:0},
+ {q:"Когда вы начали встречаться?",a:["14.11.26 ❤️","01.12.26","20.10.26","25.11.26"],correct:0},
+ {q:"Как Карина называет Баху?",a:["Зайка и зяка ❤️","Капитан","Босс","Профессор"],correct:0},
+ {q:"Как Баха называет Карину?",a:["Солнышко, милая, любимая ❤️","Начальница","Профессор","Генерал"],correct:0},
+ {q:"Что вам нравится делать вместе?",a:["Разговаривать и смотреть ужастики ❤️","Спорить без причины","Игнорировать друг друга","Ссориться"],correct:0},
+ {q:"Сколько могут длиться ваши разговоры?",a:["10–11 часов ❤️","5 минут","Полчаса","Один час"],correct:0},
+ {q:"О чём мечтает Баха?",a:["Встретиться и обнять Карину ❤️","Никогда не общаться","Забыть знакомство","Перестать разговаривать"],correct:0},
+ {q:"Что помогает вам быть ближе?",a:["Искреннее общение ❤️","Постоянная ложь","Безразличие","Обиды"],correct:0},
+ {q:"Что важно помнить в ваших отношениях?",a:["Уважать и ценить друг друга ❤️","Всегда побеждать в споре","Не слушать друг друга","Скрывать всё"],correct:0}
 ];
 
-const prompts=[
+const prompts = [
 "Что для тебя самое важное в отношениях?",
 "Как лучше решать недопонимания?",
 "Что помогает сохранить доверие?",
@@ -207,27 +208,28 @@ const prompts=[
 "Что делает человека хорошим собеседником?"
 ];
 
-const options=[
+const normalAnswers=[
 "Спокойно поговорить ❤️",
 "Выслушать друг друга ❤️",
 "Найти компромисс ❤️",
 "Проявить заботу ❤️"
 ];
+const badAnswer="Оскорбить и унизить 💔";
 
-const bank=[
-...personal.map(item=>({
- q:item.q,
- a:item.a.map((text,i)=>({text,penalty:i!==item.correct}))
-})),
-...prompts.map(q=>({
- q,
- a:[
-  {text:options[0],penalty:false},
-  {text:options[1],penalty:false},
-  {text:options[2],penalty:false},
-  {text:options[3],penalty:true}
- ]
-}))
+const bank = [
+ ...personal.map(item=>({
+  q:item.q,
+  a:item.a.map((text,i)=>({text,bad:false,correct:i===item.correct}))
+ })),
+ ...prompts.map(q=>({
+  q,
+  a:[
+   {text:normalAnswers[0],bad:false},
+   {text:normalAnswers[1],bad:false},
+   {text:normalAnswers[2],bad:false},
+   {text:badAnswer,bad:true}
+  ]
+ }))
 ];
 
 let questions=[],index=0,love=100,locked=false;
@@ -253,125 +255,7 @@ function getNextQuestions(){
 }
 
 function show(id){
- ["start","quiz","dead","finish"].forEach(x=>{
-  document.getElementById(x).classList.toggle("hidden",x!==id);
- });
-}
-
-function begin(){
- love=100;
- index=0;
- locked=false;
- questions=getNextQuestions();
- show("quiz");
- render();
-}
-
-function render(){
- locked=false;
- const item=questions[index];
- document.getElementById("number").textContent=`Вопрос ${index+1}/20`;
- document.getElementById("hearts").textContent=`❤️ ${love}%`;
- document.getElementById("bar").style.width=love+"%";
- document.getElementById("question").textContent=item.q;
- document.getElementById("feedback").textContent="";
- const area=document.getElementById("answers");
- area.innerHTML="";
- shuffle(item.a).forEach(answer=>{
-  const btn=document.createElement("button");
-  btn.className="answer";
-  btn.textContent=answer.text;
-  btn.onclick=()=>choose(answer);
-  area.appendChild(btn);
- });
-}
-
-function choose(answer){
- if(locked)return;
- locked=true;
-
- if(answer.penalty){
-  love=Math.max(0,love-10);
- }
-
- document.querySelectorAll(".answer").forEach(btn=>btn.disabled=true);
-
- document.getElementById("hearts").textContent=`❤️ ${love}%`;
- document.getElementById("bar").style.width=love+"%";
-
- if(love<=0){
-  setTimeout(()=>show("dead"),500);
-  return;
- }
-
- setTimeout(()=>{
-  index++;
-  if(index>=questions.length){
-   show("finish");
-  }else{
-   render();
-  }
- },500);
-}
-
-function restart(){
- begin();
-}
-</script>
-</body>
-</html>
-m=questions[index];
- document.getElementById("number").textContent=`Вопрос ${index+1}/20`;
- document.getElementById("hearts").textContent=`❤️ ${love}%`;
- document.getElementById("bar").style.width=love+"%";
- document.getElementById("question").textContent=item.q;
- document.getElementById("feedback").textContent="";
- const area=document.getElementById("answers");
- area.innerHTML="";
- shuffle(item.a).forEach(answer=>{
-  const btn=document.createElement("button");
-  btn.className="answer";
-  btn.textContent=answer.text;
-  btn.onclick=()=>choose(answer);
-  area.appendChild(btn);
- });
-}
-
-function choose(answer){
- if(locked)return;
- locked=true;
-
- if(answer.penalty){
-  love=Math.max(0,love-10);
- }
-
- document.querySelectorAll(".answer").forEach(btn=>btn.disabled=true);
-
- document.getElementById("hearts").textContent=`❤️ ${love}%`;
- document.getElementById("bar").style.width=love+"%";
-
- if(love<=0){
-  setTimeout(()=>show("dead"),500);
-  return;
- }
-
- setTimeout(()=>{
-  index++;
-  if(index>=questions.length){
-   show("finish");
-  }else{
-   render();
-  }
- },500);
-}
-
-function restart(){
- begin();
-}
-</script>
-</body>
-</html>
-start","quiz","dead","finish"].forEach(x=>
+ ["start","quiz","dead","finish"].forEach(x=>
   document.getElementById(x).classList.toggle("hidden",x!==id)
  );
 }
