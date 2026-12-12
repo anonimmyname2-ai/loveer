@@ -1,0 +1,368 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lover ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 15% 20%, #542044 0%, transparent 45%),
+        radial-gradient(ellipse at 85% 75%, #30205c 0%, transparent 45%),
+        linear-gradient(135deg, #100b18, #211329, #100b18);
+    background-attachment: fixed;
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 80px 15px 30px;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "♥       ♡       ♥       ♡";
+    position: fixed;
+    top: 10%;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: rgba(255,117,170,0.12);
+    font-size: 38px;
+    letter-spacing: 15px;
+    pointer-events: none;
+    animation: glow 4s infinite alternate;
+}
+
+@keyframes glow {
+    from { opacity: 0.3; }
+    to { opacity: 1; }
+}
+
+.love {
+    position: fixed;
+    top: 18px;
+    right: 15px;
+    z-index: 10;
+    background: rgba(42,27,44,0.85);
+    backdrop-filter: blur(10px);
+    border: 1px solid #ff75aa;
+    color: #ff75aa;
+    padding: 12px 16px;
+    border-radius: 15px;
+    font-weight: bold;
+    box-shadow: 0 0 20px rgba(255,117,170,0.15);
+}
+
+.container {
+    width: 100%;
+    max-width: 410px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    padding: 28px 20px;
+    background: rgba(255,255,255,0.045);
+    border: 1px solid rgba(255,117,170,0.2);
+    border-radius: 25px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 15px 50px rgba(0,0,0,0.25);
+    animation: appear 0.5s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hidden {
+    display: none !important;
+}
+
+.logo {
+    color: #ff75aa;
+    font-size: 34px;
+    letter-spacing: 6px;
+    font-weight: bold;
+    text-shadow: 0 0 20px rgba(255,117,170,0.5);
+}
+
+.heart {
+    font-size: 75px;
+    margin: 25px 0;
+    animation: beat 1.5s infinite;
+}
+
+@keyframes beat {
+    50% { transform: scale(1.12); }
+}
+
+h2 {
+    font-size: 24px;
+    line-height: 1.4;
+}
+
+p {
+    color: #c5b9c8;
+    line-height: 1.5;
+}
+
+.answers {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 30px;
+    position: relative;
+    min-height: 180px;
+}
+
+.answer {
+    width: 100%;
+    padding: 17px;
+    border: 1px solid #75405e;
+    background: rgba(55,35,57,0.8);
+    color: white;
+    border-radius: 14px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.answer:active {
+    transform: scale(0.96);
+}
+
+.answer:hover {
+    background: #653653;
+    border-color: #ff75aa;
+}
+
+.message {
+    color: #ff75aa;
+    margin-top: 20px;
+    min-height: 24px;
+}
+
+#never {
+    width: auto;
+    min-width: 110px;
+    z-index: 5;
+    position: relative;
+}
+
+.final-text {
+    color: #ff75aa;
+    font-size: 22px;
+    line-height: 1.7;
+}
+</style>
+</head>
+
+<body>
+
+<div class="love">
+    ❤️ Любовь: <span id="love">100</span>%
+</div>
+
+<!-- СТРАНИЦА 1 -->
+<div class="container" id="page1">
+
+    <div class="logo">LOVER</div>
+    <div class="heart">❤️</div>
+
+    <h2>Когда мы познакомились?</h2>
+    <p>Надеюсь, ты помнишь эту дату 🥺</p>
+
+    <div class="answers">
+        <button class="answer" onclick="check(1,'11/11/26')">
+            11/11/26
+        </button>
+
+        <button class="answer" onclick="check(1,'16/12/25')">
+            16/12/25
+        </button>
+
+        <button class="answer" onclick="check(1,'14/11/26')">
+            14/11/26
+        </button>
+    </div>
+
+    <div class="message" id="message1"></div>
+</div>
+
+<!-- СТРАНИЦА 2 -->
+<div class="container hidden" id="page2">
+
+    <div class="logo">LOVER</div>
+    <div class="heart">💗</div>
+
+    <h2>Когда мы начали встречаться?</h2>
+    <p>А эту дату помнишь? ❤️</p>
+
+    <div class="answers">
+        <button class="answer" onclick="check(2,'15/12/26')">
+            15/12/26
+        </button>
+
+        <button class="answer" onclick="check(2,'14/11/26')">
+            14/11/26
+        </button>
+
+        <button class="answer" onclick="check(2,'30/11/25')">
+            30/11/25
+        </button>
+    </div>
+
+    <div class="message" id="message2"></div>
+</div>
+
+<!-- СТРАНИЦА 3 -->
+<div class="container hidden" id="page3">
+
+    <div class="logo">LOVER</div>
+    <div class="heart">📸</div>
+
+    <h2>Когда ты мне сделаешь остальные фотки?</h2>
+    <p>Выбирай внимательно 😈</p>
+
+    <div class="answers" id="photoAnswers">
+
+        <button class="answer" onclick="goTo(4)">
+            Сейчас ❤️
+        </button>
+
+        <button class="answer" onclick="goTo(4)">
+            В 13:00 💗
+        </button>
+
+        <button class="answer" id="never">
+            Никогда 🙃
+        </button>
+
+    </div>
+</div>
+
+<!-- СТРАНИЦА 4 -->
+<div class="container hidden" id="page4">
+
+    <div class="logo">LOVER</div>
+    <div class="heart">📸❤️</div>
+
+    <h2>Когда ты начнёшь делать мне красивые фотки?</h2>
+    <p>Здесь неправильных ответов нет 😏</p>
+
+    <div class="answers">
+
+        <button class="answer" onclick="goTo(5)">
+            Сейчас ❤️
+        </button>
+
+        <button class="answer" onclick="goTo(5)">
+            Сейчас 💗
+        </button>
+
+        <button class="answer" onclick="goTo(5)">
+            СЕЙЧАС 😈
+        </button>
+
+    </div>
+</div>
+
+<!-- ФИНАЛЬНАЯ СТРАНИЦА -->
+<div class="container hidden" id="page5">
+
+    <div class="logo">LOVER</div>
+    <div class="heart">💞</div>
+
+    <h2>Ты прошла все испытания!</h2>
+
+    <p class="final-text">
+        Спасибо, что помнишь наши моменты ❤️
+    </p>
+
+    <h2>Я тебя люблю! 🥰</h2>
+
+    <p>Конец, но наша история продолжается...</p>
+
+</div>
+
+<script>
+
+let love = 100;
+let currentPage = 1;
+
+function goTo(page) {
+
+    document.getElementById("page" + currentPage)
+        .classList.add("hidden");
+
+    currentPage = page;
+
+    document.getElementById("page" + page)
+        .classList.remove("hidden");
+
+    window.scrollTo(0, 0);
+}
+
+function check(page, answer) {
+
+    const correct = {
+        1: "14/11/26",
+        2: "14/11/26"
+    };
+
+    if (answer === correct[page]) {
+
+        goTo(page + 1);
+
+    } else {
+
+        love = Math.max(0, love - 10);
+
+        document.getElementById("love").textContent = love;
+
+        document.getElementById("message" + page)
+            .textContent = "Неправильно! Любовь -10% 💔";
+    }
+}
+
+// КНОПКА «НИКОГДА»
+const never = document.getElementById("never");
+const area = document.getElementById("photoAnswers");
+
+never.addEventListener("click", function() {
+
+    const maxX = Math.max(
+        0,
+        area.clientWidth - never.offsetWidth
+    );
+
+    const maxY = 140;
+
+    never.style.position = "absolute";
+
+    never.style.left =
+        Math.random() * maxX + "px";
+
+    never.style.top =
+        Math.random() * maxY + "px";
+
+});
+
+</script>
+
+</body>
+</html>
