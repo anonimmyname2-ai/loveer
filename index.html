@@ -3,254 +3,319 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lover ❤️ Баха и Карина</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lover ❤️</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;min-height:100vh;padding:85px 15px 30px;
- display:flex;align-items:center;justify-content:center;
- font-family:Arial,sans-serif;color:white;
- background:
- radial-gradient(ellipse at 15% 20%,#642747,transparent 45%),
- radial-gradient(ellipse at 85% 80%,#392365,transparent 45%),
- linear-gradient(135deg,#100b18,#251329,#100b18);
+ margin:0;min-height:100vh;color:white;
+ font-family:Arial,sans-serif;
+ background:radial-gradient(circle at top,#54206f,#190d2b 65%,#090611);
+ display:flex;justify-content:center;align-items:center;
+ padding:20px;overflow-x:hidden
 }
-body:before{
- content:"♥     ♡      ♥      ♡";
- position:fixed;top:10%;left:0;width:100%;
- text-align:center;color:#ff75aa25;font-size:40px;
- letter-spacing:15px;pointer-events:none;
- animation:glow 4s infinite alternate;
+body:before,body:after{
+ content:"❤";position:fixed;color:#ff5ca8;
+ opacity:.12;font-size:150px;z-index:-1
 }
-@keyframes glow{to{opacity:.35}}
-#counter{
- position:fixed;right:15px;top:15px;z-index:5;
- padding:12px 16px;border:1px solid #ff75aa;
- border-radius:15px;background:#28172ddd;color:#ff91bd;
- font-weight:bold;
-}
+body:before{top:5%;left:5%;transform:rotate(-20deg)}
+body:after{bottom:5%;right:5%;transform:rotate(20deg)}
 .card{
- width:100%;max-width:440px;text-align:center;
- padding:28px 20px;border-radius:25px;
- background:#ffffff0b;border:1px solid #ff75aa55;
- box-shadow:0 15px 50px #0006;position:relative;
- backdrop-filter:blur(10px);
+ width:100%;max-width:520px;padding:28px 22px;
+ border:1px solid #ffffff25;border-radius:25px;
+ background:#170e27dd;box-shadow:0 0 45px #d22c8a30;
+ text-align:center
 }
-.logo{font-size:30px;letter-spacing:5px;color:#ff83b5;font-weight:bold}
-.heart{font-size:70px;margin:20px;animation:beat 1.3s infinite}
-@keyframes beat{50%{transform:scale(1.13)}}
-h2{font-size:23px;line-height:1.4}
-p{color:#d3c3d4;line-height:1.5}
+h1{color:#ff8fc5;font-size:32px;margin:5px 0 15px}
+p{line-height:1.5;color:#f5d9e9}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.heart{font-size:20px;color:#ff6ba9;font-weight:bold}
+.progress{height:8px;background:#ffffff20;border-radius:20px;overflow:hidden;margin:15px 0 25px}
+.bar{height:100%;width:100%;background:linear-gradient(90deg,#ff4e9b,#ff9bc9);transition:width .3s}
+.question{font-size:21px;line-height:1.4;margin:25px 0}
+.answers{display:grid;gap:12px}
 button{
- width:100%;padding:16px;margin:7px 0;
- border:1px solid #a64e7b;border-radius:14px;
- color:white;background:#492c50;font-size:17px;
- cursor:pointer;transition:.2s;
+ border:0;border-radius:15px;padding:15px;
+ font-size:16px;font-weight:bold;cursor:pointer;
+ transition:.2s
 }
-button:active{transform:scale(.97)}
-button:hover{background:#713b66}
-.small{font-size:13px;color:#c9a9c5}
+.answer{background:#ffffff12;color:white;border:1px solid #ffffff25}
+.answer:active{transform:scale(.97)}
+.answer:hover{background:#8c3470}
+.mainbtn{background:linear-gradient(90deg,#ff4e9b,#a94bdf);color:white;width:100%;margin-top:18px}
+.small{font-size:13px;color:#c9a9c2}
 .hidden{display:none!important}
-#progress{height:7px;background:#ffffff20;border-radius:10px;margin:18px 0}
-#bar{height:7px;width:0;background:#ff75aa;border-radius:10px;transition:.3s}
-#result{
- position:fixed;inset:0;z-index:20;
- display:flex;align-items:center;justify-content:center;
- padding:20px;background:#180812ed;text-align:center;
-}
-#result .card{border-color:#ff526f}
-.broken{font-size:100px;animation:shake .5s infinite}
-@keyframes shake{
- 0%,100%{transform:rotate(0)}
- 25%{transform:rotate(-12deg)}
- 75%{transform:rotate(12deg)}
-}
-#result h1{color:#ff6685;font-size:29px}
+#dead{background:radial-gradient(circle,#3b0c1b,#10040b)}
+.broken{font-size:85px;animation:shake .5s infinite}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
 </style>
 </head>
 <body>
-
-<div id="counter">❤️ Любовь: <span id="love">100</span>%</div>
-
 <div class="card" id="start">
- <div class="logo">LOVER</div>
- <div class="heart">❤️</div>
- <h2>Баха и Карина</h2>
- <p>120 вопросов о вашей истории, любви и мечтах.</p>
- <p>Каждый раз выбираются 20 случайных вопросов!</p>
- <button onclick="startGame()">Начать викторину ❤️</button>
- <div class="small">Только для вас двоих 💗</div>
+ <h1>Lover ❤️</h1>
+ <p>Проверим, насколько хорошо ты знаешь Баху?</p>
+ <p class="small">20 случайных вопросов • 100 сердечек</p>
+ <button class="mainbtn" onclick="begin()">Начать ❤️</button>
 </div>
 
-<div class="card hidden" id="game">
- <div class="logo">LOVER</div>
- <div id="progress"><div id="bar"></div></div>
- <p id="number">Вопрос 1 из 20</p>
- <h2 id="question"></h2>
- <div id="answers"></div>
- <p id="feedback"></p>
+<div class="card hidden" id="quiz">
+ <div class="top">
+  <span id="number">Вопрос 1/20</span>
+  <span class="heart" id="hearts">❤️ 100%</span>
+ </div>
+ <div class="progress"><div class="bar" id="bar"></div></div>
+ <div class="question" id="question"></div>
+ <div class="answers" id="answers"></div>
+ <p class="small" id="feedback"></p>
+</div>
+
+<div class="card hidden" id="dead">
+ <div class="broken">💔</div>
+ <h1>Ты не любишь Баху</h1>
+ <p>Сердечки закончились...</p>
+ <button class="mainbtn" onclick="restart()">Начать заново ❤️</button>
 </div>
 
 <div class="card hidden" id="finish">
- <div class="logo">LOVER</div>
- <div class="heart">💞</div>
- <h2>Ты прошла испытание!</h2>
- <p id="score"></p>
- <h2>Баха любит Карину! ❤️</h2>
- <p>Пусть однажды ваша мечта о встрече станет реальностью.</p>
- <button onclick="startGame()">Пройти ещё раз 💗</button>
-</div>
-
-<div id="result" class="hidden">
- <div class="card">
-  <div class="broken">💔</div>
-  <h1>Ты не любишь Баху</h1>
-  <p>Любовь закончилась на 0%...</p>
-  <button onclick="startGame()">Начать заново ❤️</button>
- </div>
+ <div style="font-size:65px">💗</div>
+ <h1>Ты прошла тест!</h1>
+ <p>Карина, ты прошла проверку Бахи ❤️</p>
+ <p>Баха очень дорожит тобой. Пусть впереди будет ещё много счастливых моментов вместе.</p>
+ <button class="mainbtn" onclick="restart()">Сыграть ещё раз ❤️</button>
 </div>
 
 <script>
-let love=100;
-let questions=[];
-let index=0;
-let selected=[];
-let locked=false;
-
-const personal=[
- {q:"Как зовут парня Карины?",a:["Баха","Артём","Даня"],c:0},
- {q:"Как зовут девушку Бахи?",a:["Алина","Карина","Настя"],c:1},
- {q:"Где познакомились Баха и Карина?",a:["В школе","В анонимном чате","На улице"],c:1},
- {q:"Когда познакомились Баха и Карина?",a:["14/11/26","16/12/25","11/11/26"],c:0},
- {q:"Когда начались отношения?",a:["30/11/25","15/12/26","14/11/26"],c:2},
- {q:"Как Карина называет Баху?",a:["Зайка и зяка","Медведь","Капитан"],c:0},
- {q:"Как Баха называет Карину?",a:["Сестрёнка","Солнышко, милая, любимая","Подруга"],c:1},
- {q:"Что любят делать вместе?",a:["Разговаривать и смотреть ужастики","Играть в футбол","Готовить"],c:0},
- {q:"Сколько часов могут длиться их разговоры?",a:["10–11 часов","5 минут","30 минут"],c:0},
- {q:"О чём мечтают Баха и Карина?",a:["Никогда не встречаться","Встретиться и обняться","Переехать на Марс"],c:1},
- {q:"Какой жанр фильмов им нравится смотреть?",a:["Комедии","Ужастики","Документальные"],c:1},
- {q:"Кто любит Карину?",a:["Баха","Никто","Сосед"],c:0}
+const personal = [
+ {q:"Как зовут парня, который создал этот тест?",a:["Баха ❤️","Артём","Максим","Даня"],correct:0},
+ {q:"Как зовут девушку, для которой этот тест?",a:["Карина ❤️","Алина","София","Аня"],correct:0},
+ {q:"Где вы познакомились?",a:["В анонимном чате ❤️","В школе","На улице","На концерте"],correct:0},
+ {q:"Когда вы познакомились?",a:["14.11.26 ❤️","01.01.26","20.10.26","25.12.26"],correct:0},
+ {q:"Когда вы начали встречаться?",a:["14.11.26 ❤️","01.12.26","20.10.26","25.11.26"],correct:0},
+ {q:"Как Карина называет Баху?",a:["Зайка и зяка ❤️","Капитан","Босс","Профессор"],correct:0},
+ {q:"Как Баха называет Карину?",a:["Солнышко, милая, любимая ❤️","Начальница","Профессор","Генерал"],correct:0},
+ {q:"Что вам нравится делать вместе?",a:["Разговаривать и смотреть ужастики ❤️","Спорить без причины","Игнорировать друг друга","Ссориться"],correct:0},
+ {q:"Сколько могут длиться ваши разговоры?",a:["10–11 часов ❤️","5 минут","Полчаса","Один час"],correct:0},
+ {q:"О чём мечтает Баха?",a:["Встретиться и обнять Карину ❤️","Никогда не общаться","Забыть знакомство","Перестать разговаривать"],correct:0},
+ {q:"Что помогает вам быть ближе?",a:["Искреннее общение ❤️","Постоянная ложь","Безразличие","Обиды"],correct:0},
+ {q:"Что важно помнить в ваших отношениях?",a:["Уважать и ценить друг друга ❤️","Всегда побеждать в споре","Не слушать друг друга","Скрывать всё"],correct:0}
 ];
 
-const topics=[
- "Что важнее всего в отношениях?",
- "Как лучше показать свою любовь?",
- "Что приятнее получить без повода?",
- "Какой вечер идеален для двоих?",
- "Что помогает сохранить отношения?",
- "Как лучше поддержать любимого человека?",
- "Что делает переписку особенной?",
- "Какое свидание запомнится надолго?",
- "Что хочется сказать любимому человеку?",
- "Что важнее во время ссоры?",
- "Как сделать обычный день особенным?",
- "Что помогает стать ближе друг к другу?"
+const prompts = [
+"Что для тебя самое важное в отношениях?",
+"Как лучше решать недопонимания?",
+"Что помогает сохранить доверие?",
+"Как показать человеку, что он важен?",
+"Что лучше делать после ссоры?",
+"Как поступить, если любимый человек грустит?",
+"Что делает общение приятным?",
+"Как лучше поддержать друг друга?",
+"Что помогает отношениям становиться крепче?",
+"Как показать, что ты внимательно слушаешь?",
+"Что важнее во время спора?",
+"Как поступить, если вы не согласны?",
+"Что помогает избежать лишних обид?",
+"Как лучше говорить о своих чувствах?",
+"Что нужно делать, если допустил ошибку?",
+"Как проявить заботу на расстоянии?",
+"Что делает отношения спокойнее?",
+"Как показать уважение к мнению другого?",
+"Что лучше выбрать вместо ссоры?",
+"Как поддерживать интересное общение?",
+"Что помогает не терять доверие?",
+"Как поступить, если человек занят?",
+"Что лучше делать, когда кто-то устал?",
+"Как показать благодарность?",
+"Что помогает чувствовать себя услышанным?",
+"Как лучше реагировать на чужую ошибку?",
+"Что важно во время серьёзного разговора?",
+"Как сделать обычный день приятнее?",
+"Что помогает сохранять хорошие воспоминания?",
+"Как лучше обсуждать планы?",
+"Что делать, если возникло недопонимание?",
+"Как показать, что ты ценишь человека?",
+"Что помогает сохранять личные границы?",
+"Как лучше реагировать на разные мнения?",
+"Что делает переписку интереснее?",
+"Как поступить, если не хватает внимания?",
+"Что лучше делать, когда человек переживает?",
+"Как поддерживать искренность?",
+"Что помогает справляться с ревностью?",
+"Как лучше обсуждать неприятные темы?",
+"Что важнее при принятии решений?",
+"Как показать, что человеку можно доверять?",
+"Что помогает отношениям быть здоровыми?",
+"Как правильно просить прощения?",
+"Что делать, если слова задели чувства?",
+"Как лучше выражать благодарность?",
+"Что помогает сохранить взаимное уважение?",
+"Как поддерживать друг друга в трудный день?",
+"Что лучше делать, если один из вас ошибся?",
+"Как сделать разговор душевнее?",
+"Что помогает лучше понимать друг друга?",
+"Как проявить внимание к мелочам?",
+"Что важно учитывать при общих планах?",
+"Как лучше проводить время вместе?",
+"Что помогает не делать поспешных выводов?",
+"Как поступить, если человек хочет побыть один?",
+"Что делает комплимент искренним?",
+"Как показать, что мнение другого важно?",
+"Что помогает не копить обиды?",
+"Как лучше обсуждать ожидания?",
+"Что помогает сохранить близость?",
+"Как правильно реагировать на критику?",
+"Что делать, если вы по-разному смотрите на ситуацию?",
+"Как показать заботу без лишних слов?",
+"Что делает совместные воспоминания особенными?",
+"Как лучше поддержать чужую мечту?",
+"Что помогает общаться открыто?",
+"Как поступить, если обещание не получилось выполнить?",
+"Что помогает вернуть спокойствие после спора?",
+"Как лучше говорить о том, что беспокоит?",
+"Что важно в повседневном общении?",
+"Как показать, что ты рядом морально?",
+"Что помогает строить общие планы?",
+"Как лучше реагировать на плохое настроение?",
+"Что делает отношения надёжнее?",
+"Как проявить терпение?",
+"Что лучше сделать, если случайно обидел человека?",
+"Как поддерживать честность?",
+"Что помогает уважать различия?",
+"Как лучше обсуждать совместные решения?",
+"Что помогает чувствовать себя комфортно?",
+"Как показать, что ты помнишь важные мелочи?",
+"Что делать, если разговор зашёл в тупик?",
+"Как лучше распределять время друг для друга?",
+"Что помогает сохранять доброту?",
+"Как поступить, если человек волнуется?",
+"Что важнее: понять или обязательно победить в споре?",
+"Как показать, что ты ценишь доверие?",
+"Что помогает не превращать мелочь в большую ссору?",
+"Как лучше реагировать на чужие переживания?",
+"Что делает поддержку по-настоящему полезной?",
+"Как поступить, если вы оба расстроены?",
+"Что помогает сохранять уважение даже при разногласиях?",
+"Как лучше обсуждать будущее?",
+"Что помогает замечать хорошее друг в друге?",
+"Как сделать общение более искренним?",
+"Что важно помнить, когда вы далеко друг от друга?",
+"Как лучше благодарить за заботу?",
+"Что помогает не забывать о чувствах другого?",
+"Как показать, что ты готов выслушать?",
+"Что лучше выбрать: спокойный разговор или взаимные обвинения?",
+"Как сделать отношения более надёжными?",
+"Что помогает ценить время вместе?",
+"Как лучше реагировать на неожиданную ошибку?",
+"Что делает человека хорошим собеседником?"
 ];
 
-const themes=[
- "романтический вечер","долгий разговор","совместный просмотр фильма",
- "неожиданный сюрприз","первая встреча","общее воспоминание",
- "мечта о будущем","доброе утро","пожелание спокойной ночи"
+const normalAnswers=[
+"Спокойно поговорить ❤️",
+"Выслушать друг друга ❤️",
+"Найти компромисс ❤️",
+"Проявить заботу ❤️"
+];
+const badAnswer="Оскорбить и унизить 💔";
+
+const bank = [
+ ...personal.map(item=>({
+  q:item.q,
+  a:item.a.map((text,i)=>({text,bad:false,correct:i===item.correct}))
+ })),
+ ...prompts.map(q=>({
+  q,
+  a:[
+   {text:normalAnswers[0],bad:false},
+   {text:normalAnswers[1],bad:false},
+   {text:normalAnswers[2],bad:false},
+   {text:badAnswer,bad:true}
+  ]
+ }))
 ];
 
-const options=[
- ["Забота и внимание","Дорогие подарки","Красивые слова"],
- ["Обнять и поддержать","Купить подарок","Отправить мем"],
- ["Милое сообщение","Обычную вещь","Ничего"],
- ["Вместе смотреть фильм","Работать весь вечер","Сидеть в одиночестве"],
- ["Доверие и честность","Секреты","Безразличие"],
- ["Выслушать и понять","Игнорировать","Сменить тему"],
- ["Искренние слова","Сухие ответы","Молчание"],
- ["Прогулка и разговоры","Скучное ожидание","Отмена встречи"],
- ["Я тебя люблю","Отстань","Не знаю"],
- ["Спокойно поговорить","Кричать","Не слушать"],
- ["Сделать приятный сюрприз","Поссориться","Забыть о человеке"],
- ["Общаться и узнавать друг друга","Молчать","Не проводить время вместе"]
-];
-
-const bank=[...personal];
-
-// 108 дополнительных романтических и шуточных вопросов
-for(let i=0;i<topics.length;i++){
- for(let j=0;j<themes.length;j++){
-  bank.push({
-   q:topics[i]+" (тема: "+themes[j]+")",
-   a:options[i],
-   c:-1
-  });
- }
-}
+let questions=[],index=0,love=100,locked=false;
 
 function shuffle(arr){
- for(let i=arr.length-1;i>0;i--){
-  const j=Math.floor(Math.random()*(i+1));
-  [arr[i],arr[j]]=[arr[j],arr[i]];
+ let a=[...arr];
+ for(let i=a.length-1;i>0;i--){
+  let j=Math.floor(Math.random()*(i+1));
+  [a[i],a[j]]=[a[j],a[i]];
  }
- return arr;
+ return a;
 }
 
-function startGame(){
+function getNextQuestions(){
+ let pool=[];
+ try{pool=JSON.parse(localStorage.getItem("loverPool")||"[]")}catch(e){}
+ if(!Array.isArray(pool))pool=[];
+ pool=pool.filter(n=>Number.isInteger(n)&&n>=0&&n<bank.length);
+ if(pool.length<20)pool=shuffle([...Array(bank.length).keys()]);
+ const selected=pool.slice(0,20);
+ localStorage.setItem("loverPool",JSON.stringify(pool.slice(20)));
+ return selected.map(n=>bank[n]);
+}
+
+function show(id){
+ ["start","quiz","dead","finish"].forEach(x=>
+  document.getElementById(x).classList.toggle("hidden",x!==id)
+ );
+}
+
+function begin(){
  love=100;
  index=0;
  locked=false;
- document.getElementById("love").textContent=love;
- document.getElementById("result").classList.add("hidden");
- document.getElementById("start").classList.add("hidden");
- document.getElementById("finish").classList.add("hidden");
- document.getElementById("game").classList.remove("hidden");
- selected=shuffle([...bank]).slice(0,20);
- showQuestion();
+ questions=getNextQuestions();
+ show("quiz");
+ render();
 }
 
-function showQuestion(){
+function render(){
  locked=false;
- const q=selected[index];
+ const item=questions[index];
  document.getElementById("number").textContent=
- "Вопрос "+(index+1)+" из "+selected.length;
- document.getElementById("bar").style.width=
- (index/selected.length*100)+"%";
- document.getElementById("question").textContent=q.q;
+  `Вопрос ${index+1}/20`;
+ document.getElementById("hearts").textContent=`❤️ ${love}%`;
+ document.getElementById("bar").style.width=love+"%";
+ document.getElementById("question").textContent=item.q;
  document.getElementById("feedback").textContent="";
  const area=document.getElementById("answers");
  area.innerHTML="";
- const answers=q.a.map((a,i)=>({a,i}));
- shuffle(answers).forEach(item=>{
-  const b=document.createElement("button");
-  b.textContent=item.a;
-  b.onclick=()=>answer(item.i);
-  area.appendChild(b);
+ shuffle(item.a).forEach(answer=>{
+  const btn=document.createElement("button");
+  btn.className="answer";
+  btn.textContent=answer.text;
+  btn.onclick=()=>choose(answer);
+  area.appendChild(btn);
  });
 }
 
-function answer(choice){
+function choose(answer){
  if(locked)return;
  locked=true;
- const q=selected[index];
- if(q.c!==-1 && choice!==q.c){
+ if(answer.bad){
   love=Math.max(0,love-10);
-  document.getElementById("love").textContent=love;
-  document.getElementById("feedback").textContent="Неправильно! −10% 💔";
+  document.getElementById("feedback").textContent="Не самый хороший выбор! −10 сердечек 💔";
+ }else if(answer.correct){
+  document.getElementById("feedback").textContent="Правильно! ❤️";
  }else{
-  document.getElementById("feedback").textContent=
-   q.c===-1?"Хороший ответ! ❤️":"Правильно! ❤️";
+  document.getElementById("feedback").textContent="Ответ принят ❤️";
  }
- if(love===0){
-  document.getElementById("game").classList.add("hidden");
-  document.getElementById("result").classList.remove("hidden");
+ document.getElementById("hearts").textContent=`❤️ ${love}%`;
+ document.getElementById("bar").style.width=love+"%";
+
+ if(love<=0){
+  setTimeout(()=>show("dead"),650);
   return;
  }
  setTimeout(()=>{
   index++;
-  if(index>=selected.length){
-   document.getElementById("game").classList.add("hidden");
-   document.getElementById("finish").classList.remove("hidden");
-   document.getElementById("score").textContent=
-    "Итоговый уровень любви: "+love+"% ❤️";
-  }else{
-   showQuestion();
-  }
+  if(index>=questions.length)show("finish");
+  else render();
  },650);
+}
+
+function restart(){
+ begin();
 }
 </script>
 </body>
