@@ -320,6 +320,57 @@ function restart(){
 </script>
 </body>
 </html>
+m=questions[index];
+ document.getElementById("number").textContent=`Вопрос ${index+1}/20`;
+ document.getElementById("hearts").textContent=`❤️ ${love}%`;
+ document.getElementById("bar").style.width=love+"%";
+ document.getElementById("question").textContent=item.q;
+ document.getElementById("feedback").textContent="";
+ const area=document.getElementById("answers");
+ area.innerHTML="";
+ shuffle(item.a).forEach(answer=>{
+  const btn=document.createElement("button");
+  btn.className="answer";
+  btn.textContent=answer.text;
+  btn.onclick=()=>choose(answer);
+  area.appendChild(btn);
+ });
+}
+
+function choose(answer){
+ if(locked)return;
+ locked=true;
+
+ if(answer.penalty){
+  love=Math.max(0,love-10);
+ }
+
+ document.querySelectorAll(".answer").forEach(btn=>btn.disabled=true);
+
+ document.getElementById("hearts").textContent=`❤️ ${love}%`;
+ document.getElementById("bar").style.width=love+"%";
+
+ if(love<=0){
+  setTimeout(()=>show("dead"),500);
+  return;
+ }
+
+ setTimeout(()=>{
+  index++;
+  if(index>=questions.length){
+   show("finish");
+  }else{
+   render();
+  }
+ },500);
+}
+
+function restart(){
+ begin();
+}
+</script>
+</body>
+</html>
 start","quiz","dead","finish"].forEach(x=>
   document.getElementById(x).classList.toggle("hidden",x!==id)
  );
