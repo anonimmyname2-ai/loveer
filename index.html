@@ -8,30 +8,31 @@
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;min-height:100vh;
- display:flex;align-items:center;justify-content:center;
- padding:20px;
+ margin:0;min-height:100vh;display:flex;
+ align-items:center;justify-content:center;padding:18px;
  font-family:Arial,sans-serif;color:white;
  background:linear-gradient(135deg,#10051f,#32104d,#160b2b);
 }
 .card{
- width:100%;max-width:440px;padding:28px 22px;
+ width:100%;max-width:440px;padding:27px 21px;
  text-align:center;border-radius:25px;
  background:rgba(255,255,255,.09);
- border:1px solid rgba(255,255,255,.15);
+ border:1px solid #ffffff25;
  box-shadow:0 0 35px #a020f055;
 }
-h1{font-size:38px;margin:8px 0 15px}
-h2{font-size:23px}
+h1{font-size:38px;margin:10px}
+h2{font-size:23px;line-height:1.4}
 p{color:#e8d9f5;line-height:1.5}
 input{
  width:100%;padding:15px;border:0;border-radius:12px;
- margin:12px 0;background:#fff;color:#222;font-size:17px;
+ margin:12px 0;font-size:17px;
 }
 button{
  width:100%;padding:15px;margin-top:12px;
- border:0;border-radius:13px;background:linear-gradient(90deg,#a52cff,#ed4caa);
- color:white;font-size:16px;font-weight:bold;cursor:pointer;
+ border:0;border-radius:13px;
+ background:linear-gradient(90deg,#a52cff,#ed4caa);
+ color:white;font-size:16px;font-weight:bold;
+ cursor:pointer;
 }
 button:active{transform:scale(.98)}
 .answer{
@@ -41,7 +42,10 @@ button:active{transform:scale(.98)}
 .small{font-size:14px;color:#cdb8df}
 #quiz,#finish,#zero{display:none}
 #heart{font-size:23px;margin:12px}
-#progress{height:7px;background:#ffffff25;border-radius:10px;margin:18px 0;overflow:hidden}
+#progress{
+ height:7px;background:#ffffff25;
+ border-radius:10px;margin:18px 0;overflow:hidden;
+}
 #bar{height:100%;width:0;background:#ff65b5;transition:.3s}
 </style>
 </head>
@@ -92,111 +96,40 @@ button:active{transform:scale(.98)}
 
 <script>
 const questions = [
-{
- q:"Как зовут парня, который создал этот тест?",
- a:["Баха","Карина","Богдан","Аноним"],
- c:0
-},
-{
- q:"Как зовут девушку Бахи?",
- a:["Карина","Алина","София","Анастасия"],
- c:0
-},
-{
- q:"Где Баха и Карина познакомились?",
- a:["В анонимном чате","В школе","На улице","На вечеринке"],
- c:0
-},
-{
- q:"Какого числа Баха и Карина познакомились?",
- a:["14.11.26","15.03.26","01.12.26","20.10.26"],
- c:0
-},
-{
- q:"Когда начались их отношения?",
- a:["14.11.26","15.11.26","01.12.26","20.10.26"],
- c:0
-},
-{
- q:"Как Карина называет Баху?",
- a:["Зайка и зяка","Котик и малыш","Солнце и милый","Бублик"],
- c:0
-},
-{
- q:"Как Баха называет Карину?",
- a:["Солнышко, милая, любимая","Зайка и зяка","Принцесса и котёнок","Звёздочка"],
- c:0
-},
-{
- q:"Сколько часов они могут разговаривать?",
- a:["10–11 часов","1 час","2 часа","30 минут"],
- c:0
-},
-{
- q:"Что им нравится смотреть вместе?",
- a:["Ужастики","Комедии","Мультфильмы","Документальные фильмы"],
- c:0
-},
-{
- q:"О чём мечтают Баха и Карина?",
- a:["О встрече","О путешествии на Марс","О новой машине","О переезде в другую страну"],
- c:0
-},
-{
- q:"Что Баха хочет сделать при первой встрече?",
- a:["Обнять Карину","Поиграть в футбол","Посмотреть фильм одному","Пойти домой"],
- c:0
-},
-{
- q:"Что важнее всего в отношениях?",
- a:["Доверие и понимание","Игнорировать друг друга","Постоянно спорить","Не разговаривать"],
- c:0
-},
-{
- q:"Как лучше решать недопонимания?",
- a:["Спокойно поговорить","Выслушать друг друга","Сделать вид, что ничего не произошло","Найти компромисс"],
- c:0
-},
-{
- q:"Что помогает отношениям становиться крепче?",
- a:["Забота и внимание","Безразличие","Обман","Молчание"],
- c:0
-},
-{
- q:"Как лучше проводить время вместе?",
- a:["Разговаривать и смотреть фильмы","Постоянно ссориться","Не замечать друг друга","Игнорировать сообщения"],
- c:0
-},
-{
- q:"Что приятнее получить от любимого человека?",
- a:["Искренние слова и внимание","Холодный ответ","Игнорирование","Ссору"],
- c:0
-},
-{
- q:"Что нужно делать, если кто-то грустит?",
- a:["Поддержать и выслушать","Оставить без внимания","Начать спор","Сменить тему и уйти"],
- c:0
-},
-{
- q:"Что лучше всего описывает хорошие отношения?",
- a:["Любовь, доверие и уважение","Ревность и обман","Ссоры каждый день","Безразличие"],
- c:0
-},
-{
- q:"Что важнее подарков?",
- a:["Время и внимание","Цена подарка","Количество подписчиков","Красивые фотографии"],
- c:0
-},
-{
- q:"Что хочется сохранить между собой?",
- a:["Тёплые чувства и воспоминания","Обиды","Недоверие","Молчание"],
- c:0
-}
+{q:"Как зовут парня, который создал тест?",a:["Богдан","Баха","Карина","Аноним"],c:1},
+{q:"Как зовут девушку Бахи?",a:["Алина","София","Карина","Анастасия"],c:2},
+{q:"Где Баха и Карина познакомились?",a:["В анонимном чате","В школе","На улице","На вечеринке"],c:0},
+{q:"Какого числа они познакомились?",a:["15.03.26","01.12.26","20.10.26","14.11.26"],c:3},
+{q:"Когда начались их отношения?",a:["01.12.26","14.11.26","20.10.26","15.11.26"],c:1},
+{q:"Как Карина называет Баху?",a:["Котик","Зайка и зяка","Солнце","Малыш"],c:1},
+{q:"Как Баха называет Карину?",a:["Солнышко, милая, любимая","Зайка и зяка","Котик","Звёздочка"],c:0},
+{q:"Сколько часов они могут разговаривать?",a:["2 часа","5 часов","10–11 часов","30 минут"],c:2},
+{q:"Что им нравится смотреть вместе?",a:["Комедии","Мультфильмы","Ужастики","Документальные фильмы"],c:2},
+{q:"О чём мечтают Баха и Карина?",a:["О встрече","О машине","О путешествии на Марс","О переезде"],c:0},
+{q:"Что Баха хочет сделать при первой встрече?",a:["Пойти домой","Обнять Карину","Поиграть в футбол","Посмотреть фильм одному"],c:1},
+{q:"Что важнее всего в отношениях?",a:["Игнорирование","Обман","Доверие и понимание","Постоянные споры"],c:2},
+{q:"Как лучше решать недопонимания?",a:["Молчать","Спокойно поговорить","Игнорировать","Уйти"],c:1},
+{q:"Что укрепляет отношения?",a:["Безразличие","Обман","Забота и внимание","Молчание"],c:2},
+{q:"Как лучше проводить время вместе?",a:["Разговаривать и смотреть фильмы","Ссориться","Игнорировать друг друга","Не отвечать на сообщения"],c:0},
+{q:"Что приятнее получить от любимого человека?",a:["Игнорирование","Ссору","Искренние слова и внимание","Холодный ответ"],c:2},
+{q:"Что делать, если любимый человек грустит?",a:["Оставить одного","Поддержать и выслушать","Начать спор","Игнорировать"],c:1},
+{q:"Что описывает хорошие отношения?",a:["Ревность и обман","Безразличие","Любовь, доверие и уважение","Постоянные ссоры"],c:2},
+{q:"Что важнее дорогих подарков?",a:["Время и внимание","Цена подарка","Количество подписчиков","Красивые фотографии"],c:0},
+{q:"Что хочется сохранить между собой?",a:["Обиды","Недоверие","Молчание","Тёплые чувства и воспоминания"],c:3}
 ];
 
 let hearts=100;
 let current=0;
 let round=[];
+
+function shuffle(array){
+ const result=[...array];
+ for(let i=result.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [result[i],result[j]]=[result[j],result[i]];
+ }
+ return result;
+}
 
 function unlock(){
  if(document.getElementById("password").value==="1503"){
@@ -210,7 +143,7 @@ function unlock(){
 function startQuiz(){
  hearts=100;
  current=0;
- round=[...questions].sort(()=>Math.random()-.5).slice(0,20);
+ round=shuffle(questions);
  document.getElementById("start").style.display="none";
  document.getElementById("quiz").style.display="block";
  showQuestion();
@@ -221,6 +154,7 @@ function showQuestion(){
  if(current>=round.length){showFinish();return}
 
  const item=round[current];
+
  document.getElementById("heart").textContent="❤️ "+hearts;
  document.getElementById("number").textContent=
  "Вопрос "+(current+1)+" из "+round.length;
@@ -228,25 +162,28 @@ function showQuestion(){
  document.getElementById("bar").style.width=
  (current/round.length*100)+"%";
 
+ const answers=item.a.map((answer,index)=>({
+  text:answer,
+  correct:index===item.c
+ }));
+
+ const mixedAnswers=shuffle(answers);
  const box=document.getElementById("answers");
  box.innerHTML="";
 
- item.a.forEach((answer,index)=>{
+ mixedAnswers.forEach(answer=>{
   const btn=document.createElement("button");
-  btn.textContent=answer;
+  btn.textContent=answer.text;
   btn.className="answer";
-  btn.onclick=()=>choose(index);
+  btn.onclick=()=>{
+   if(!answer.correct){
+    hearts-=10;
+   }
+   current++;
+   showQuestion();
+  };
   box.appendChild(btn);
  });
-}
-
-function choose(index){
- const item=round[current];
- if(index!==item.c){
-  hearts-=10;
- }
- current++;
- showQuestion();
 }
 
 function showZero(){
