@@ -3,366 +3,255 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lover ❤️</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lover ❤️ Баха и Карина</title>
 <style>
-* {
-    box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;padding:85px 15px 30px;
+ display:flex;align-items:center;justify-content:center;
+ font-family:Arial,sans-serif;color:white;
+ background:
+ radial-gradient(ellipse at 15% 20%,#642747,transparent 45%),
+ radial-gradient(ellipse at 85% 80%,#392365,transparent 45%),
+ linear-gradient(135deg,#100b18,#251329,#100b18);
 }
-
-body {
-    margin: 0;
-    min-height: 100vh;
-    background:
-        radial-gradient(ellipse at 15% 20%, #542044 0%, transparent 45%),
-        radial-gradient(ellipse at 85% 75%, #30205c 0%, transparent 45%),
-        linear-gradient(135deg, #100b18, #211329, #100b18);
-    background-attachment: fixed;
-    color: white;
-    font-family: Arial, sans-serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 80px 15px 30px;
-    overflow-x: hidden;
+body:before{
+ content:"♥     ♡      ♥      ♡";
+ position:fixed;top:10%;left:0;width:100%;
+ text-align:center;color:#ff75aa25;font-size:40px;
+ letter-spacing:15px;pointer-events:none;
+ animation:glow 4s infinite alternate;
 }
-
-body::before {
-    content: "♥       ♡       ♥       ♡";
-    position: fixed;
-    top: 10%;
-    left: 0;
-    width: 100%;
-    text-align: center;
-    color: rgba(255,117,170,0.12);
-    font-size: 38px;
-    letter-spacing: 15px;
-    pointer-events: none;
-    animation: glow 4s infinite alternate;
+@keyframes glow{to{opacity:.35}}
+#counter{
+ position:fixed;right:15px;top:15px;z-index:5;
+ padding:12px 16px;border:1px solid #ff75aa;
+ border-radius:15px;background:#28172ddd;color:#ff91bd;
+ font-weight:bold;
 }
-
-@keyframes glow {
-    from { opacity: 0.3; }
-    to { opacity: 1; }
+.card{
+ width:100%;max-width:440px;text-align:center;
+ padding:28px 20px;border-radius:25px;
+ background:#ffffff0b;border:1px solid #ff75aa55;
+ box-shadow:0 15px 50px #0006;position:relative;
+ backdrop-filter:blur(10px);
 }
-
-.love {
-    position: fixed;
-    top: 18px;
-    right: 15px;
-    z-index: 10;
-    background: rgba(42,27,44,0.85);
-    backdrop-filter: blur(10px);
-    border: 1px solid #ff75aa;
-    color: #ff75aa;
-    padding: 12px 16px;
-    border-radius: 15px;
-    font-weight: bold;
-    box-shadow: 0 0 20px rgba(255,117,170,0.15);
+.logo{font-size:30px;letter-spacing:5px;color:#ff83b5;font-weight:bold}
+.heart{font-size:70px;margin:20px;animation:beat 1.3s infinite}
+@keyframes beat{50%{transform:scale(1.13)}}
+h2{font-size:23px;line-height:1.4}
+p{color:#d3c3d4;line-height:1.5}
+button{
+ width:100%;padding:16px;margin:7px 0;
+ border:1px solid #a64e7b;border-radius:14px;
+ color:white;background:#492c50;font-size:17px;
+ cursor:pointer;transition:.2s;
 }
-
-.container {
-    width: 100%;
-    max-width: 410px;
-    text-align: center;
-    position: relative;
-    z-index: 1;
-    padding: 28px 20px;
-    background: rgba(255,255,255,0.045);
-    border: 1px solid rgba(255,117,170,0.2);
-    border-radius: 25px;
-    backdrop-filter: blur(12px);
-    box-shadow: 0 15px 50px rgba(0,0,0,0.25);
-    animation: appear 0.5s ease;
+button:active{transform:scale(.97)}
+button:hover{background:#713b66}
+.small{font-size:13px;color:#c9a9c5}
+.hidden{display:none!important}
+#progress{height:7px;background:#ffffff20;border-radius:10px;margin:18px 0}
+#bar{height:7px;width:0;background:#ff75aa;border-radius:10px;transition:.3s}
+#result{
+ position:fixed;inset:0;z-index:20;
+ display:flex;align-items:center;justify-content:center;
+ padding:20px;background:#180812ed;text-align:center;
 }
-
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(15px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+#result .card{border-color:#ff526f}
+.broken{font-size:100px;animation:shake .5s infinite}
+@keyframes shake{
+ 0%,100%{transform:rotate(0)}
+ 25%{transform:rotate(-12deg)}
+ 75%{transform:rotate(12deg)}
 }
-
-.hidden {
-    display: none !important;
-}
-
-.logo {
-    color: #ff75aa;
-    font-size: 34px;
-    letter-spacing: 6px;
-    font-weight: bold;
-    text-shadow: 0 0 20px rgba(255,117,170,0.5);
-}
-
-.heart {
-    font-size: 75px;
-    margin: 25px 0;
-    animation: beat 1.5s infinite;
-}
-
-@keyframes beat {
-    50% { transform: scale(1.12); }
-}
-
-h2 {
-    font-size: 24px;
-    line-height: 1.4;
-}
-
-p {
-    color: #c5b9c8;
-    line-height: 1.5;
-}
-
-.answers {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    margin-top: 30px;
-    position: relative;
-    min-height: 180px;
-}
-
-.answer {
-    width: 100%;
-    padding: 17px;
-    border: 1px solid #75405e;
-    background: rgba(55,35,57,0.8);
-    color: white;
-    border-radius: 14px;
-    font-size: 18px;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.answer:active {
-    transform: scale(0.96);
-}
-
-.answer:hover {
-    background: #653653;
-    border-color: #ff75aa;
-}
-
-.message {
-    color: #ff75aa;
-    margin-top: 20px;
-    min-height: 24px;
-}
-
-#never {
-    width: auto;
-    min-width: 110px;
-    z-index: 5;
-    position: relative;
-}
-
-.final-text {
-    color: #ff75aa;
-    font-size: 22px;
-    line-height: 1.7;
-}
+#result h1{color:#ff6685;font-size:29px}
 </style>
 </head>
-
 <body>
 
-<div class="love">
-    ❤️ Любовь: <span id="love">100</span>%
+<div id="counter">❤️ Любовь: <span id="love">100</span>%</div>
+
+<div class="card" id="start">
+ <div class="logo">LOVER</div>
+ <div class="heart">❤️</div>
+ <h2>Баха и Карина</h2>
+ <p>120 вопросов о вашей истории, любви и мечтах.</p>
+ <p>Каждый раз выбираются 20 случайных вопросов!</p>
+ <button onclick="startGame()">Начать викторину ❤️</button>
+ <div class="small">Только для вас двоих 💗</div>
 </div>
 
-<!-- СТРАНИЦА 1 -->
-<div class="container" id="page1">
-
-    <div class="logo">LOVER</div>
-    <div class="heart">❤️</div>
-
-    <h2>Когда мы познакомились?</h2>
-    <p>Надеюсь, ты помнишь эту дату 🥺</p>
-
-    <div class="answers">
-        <button class="answer" onclick="check(1,'11/11/26')">
-            11/11/26
-        </button>
-
-        <button class="answer" onclick="check(1,'16/12/25')">
-            16/12/25
-        </button>
-
-        <button class="answer" onclick="check(1,'14/11/26')">
-            14/11/26
-        </button>
-    </div>
-
-    <div class="message" id="message1"></div>
+<div class="card hidden" id="game">
+ <div class="logo">LOVER</div>
+ <div id="progress"><div id="bar"></div></div>
+ <p id="number">Вопрос 1 из 20</p>
+ <h2 id="question"></h2>
+ <div id="answers"></div>
+ <p id="feedback"></p>
 </div>
 
-<!-- СТРАНИЦА 2 -->
-<div class="container hidden" id="page2">
-
-    <div class="logo">LOVER</div>
-    <div class="heart">💗</div>
-
-    <h2>Когда мы начали встречаться?</h2>
-    <p>А эту дату помнишь? ❤️</p>
-
-    <div class="answers">
-        <button class="answer" onclick="check(2,'15/12/26')">
-            15/12/26
-        </button>
-
-        <button class="answer" onclick="check(2,'14/11/26')">
-            14/11/26
-        </button>
-
-        <button class="answer" onclick="check(2,'30/11/25')">
-            30/11/25
-        </button>
-    </div>
-
-    <div class="message" id="message2"></div>
+<div class="card hidden" id="finish">
+ <div class="logo">LOVER</div>
+ <div class="heart">💞</div>
+ <h2>Ты прошла испытание!</h2>
+ <p id="score"></p>
+ <h2>Баха любит Карину! ❤️</h2>
+ <p>Пусть однажды ваша мечта о встрече станет реальностью.</p>
+ <button onclick="startGame()">Пройти ещё раз 💗</button>
 </div>
 
-<!-- СТРАНИЦА 3 -->
-<div class="container hidden" id="page3">
-
-    <div class="logo">LOVER</div>
-    <div class="heart">📸</div>
-
-    <h2>Когда ты мне сделаешь остальные фотки?</h2>
-    <p>Выбирай внимательно 😈</p>
-
-    <div class="answers" id="photoAnswers">
-
-        <button class="answer" onclick="goTo(4)">
-            Сейчас ❤️
-        </button>
-
-        <button class="answer" onclick="goTo(4)">
-            В 13:00 💗
-        </button>
-
-        <button class="answer" id="never">
-            Никогда 🙃
-        </button>
-
-    </div>
-</div>
-
-<!-- СТРАНИЦА 4 -->
-<div class="container hidden" id="page4">
-
-    <div class="logo">LOVER</div>
-    <div class="heart">📸❤️</div>
-
-    <h2>Когда ты начнёшь делать мне красивые фотки?</h2>
-    <p>Здесь неправильных ответов нет 😏</p>
-
-    <div class="answers">
-
-        <button class="answer" onclick="goTo(5)">
-            Сейчас ❤️
-        </button>
-
-        <button class="answer" onclick="goTo(5)">
-            Сейчас 💗
-        </button>
-
-        <button class="answer" onclick="goTo(5)">
-            СЕЙЧАС 😈
-        </button>
-
-    </div>
-</div>
-
-<!-- ФИНАЛЬНАЯ СТРАНИЦА -->
-<div class="container hidden" id="page5">
-
-    <div class="logo">LOVER</div>
-    <div class="heart">💞</div>
-
-    <h2>Ты прошла все испытания!</h2>
-
-    <p class="final-text">
-        Спасибо, что помнишь наши моменты ❤️
-    </p>
-
-    <h2>Я тебя люблю! 🥰</h2>
-
-    <p>Конец, но наша история продолжается...</p>
-
+<div id="result" class="hidden">
+ <div class="card">
+  <div class="broken">💔</div>
+  <h1>Ты не любишь Баху</h1>
+  <p>Любовь закончилась на 0%...</p>
+  <button onclick="startGame()">Начать заново ❤️</button>
+ </div>
 </div>
 
 <script>
+let love=100;
+let questions=[];
+let index=0;
+let selected=[];
+let locked=false;
 
-let love = 100;
-let currentPage = 1;
+const personal=[
+ {q:"Как зовут парня Карины?",a:["Баха","Артём","Даня"],c:0},
+ {q:"Как зовут девушку Бахи?",a:["Алина","Карина","Настя"],c:1},
+ {q:"Где познакомились Баха и Карина?",a:["В школе","В анонимном чате","На улице"],c:1},
+ {q:"Когда познакомились Баха и Карина?",a:["14/11/26","16/12/25","11/11/26"],c:0},
+ {q:"Когда начались отношения?",a:["30/11/25","15/12/26","14/11/26"],c:2},
+ {q:"Как Карина называет Баху?",a:["Зайка и зяка","Медведь","Капитан"],c:0},
+ {q:"Как Баха называет Карину?",a:["Сестрёнка","Солнышко, милая, любимая","Подруга"],c:1},
+ {q:"Что любят делать вместе?",a:["Разговаривать и смотреть ужастики","Играть в футбол","Готовить"],c:0},
+ {q:"Сколько часов могут длиться их разговоры?",a:["10–11 часов","5 минут","30 минут"],c:0},
+ {q:"О чём мечтают Баха и Карина?",a:["Никогда не встречаться","Встретиться и обняться","Переехать на Марс"],c:1},
+ {q:"Какой жанр фильмов им нравится смотреть?",a:["Комедии","Ужастики","Документальные"],c:1},
+ {q:"Кто любит Карину?",a:["Баха","Никто","Сосед"],c:0}
+];
 
-function goTo(page) {
+const topics=[
+ "Что важнее всего в отношениях?",
+ "Как лучше показать свою любовь?",
+ "Что приятнее получить без повода?",
+ "Какой вечер идеален для двоих?",
+ "Что помогает сохранить отношения?",
+ "Как лучше поддержать любимого человека?",
+ "Что делает переписку особенной?",
+ "Какое свидание запомнится надолго?",
+ "Что хочется сказать любимому человеку?",
+ "Что важнее во время ссоры?",
+ "Как сделать обычный день особенным?",
+ "Что помогает стать ближе друг к другу?"
+];
 
-    document.getElementById("page" + currentPage)
-        .classList.add("hidden");
+const themes=[
+ "романтический вечер","долгий разговор","совместный просмотр фильма",
+ "неожиданный сюрприз","первая встреча","общее воспоминание",
+ "мечта о будущем","доброе утро","пожелание спокойной ночи"
+];
 
-    currentPage = page;
+const options=[
+ ["Забота и внимание","Дорогие подарки","Красивые слова"],
+ ["Обнять и поддержать","Купить подарок","Отправить мем"],
+ ["Милое сообщение","Обычную вещь","Ничего"],
+ ["Вместе смотреть фильм","Работать весь вечер","Сидеть в одиночестве"],
+ ["Доверие и честность","Секреты","Безразличие"],
+ ["Выслушать и понять","Игнорировать","Сменить тему"],
+ ["Искренние слова","Сухие ответы","Молчание"],
+ ["Прогулка и разговоры","Скучное ожидание","Отмена встречи"],
+ ["Я тебя люблю","Отстань","Не знаю"],
+ ["Спокойно поговорить","Кричать","Не слушать"],
+ ["Сделать приятный сюрприз","Поссориться","Забыть о человеке"],
+ ["Общаться и узнавать друг друга","Молчать","Не проводить время вместе"]
+];
 
-    document.getElementById("page" + page)
-        .classList.remove("hidden");
+const bank=[...personal];
 
-    window.scrollTo(0, 0);
+// 108 дополнительных романтических и шуточных вопросов
+for(let i=0;i<topics.length;i++){
+ for(let j=0;j<themes.length;j++){
+  bank.push({
+   q:topics[i]+" (тема: "+themes[j]+")",
+   a:options[i],
+   c:-1
+  });
+ }
 }
 
-function check(page, answer) {
-
-    const correct = {
-        1: "14/11/26",
-        2: "14/11/26"
-    };
-
-    if (answer === correct[page]) {
-
-        goTo(page + 1);
-
-    } else {
-
-        love = Math.max(0, love - 10);
-
-        document.getElementById("love").textContent = love;
-
-        document.getElementById("message" + page)
-            .textContent = "Неправильно! Любовь -10% 💔";
-    }
+function shuffle(arr){
+ for(let i=arr.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [arr[i],arr[j]]=[arr[j],arr[i]];
+ }
+ return arr;
 }
 
-// КНОПКА «НИКОГДА»
-const never = document.getElementById("never");
-const area = document.getElementById("photoAnswers");
+function startGame(){
+ love=100;
+ index=0;
+ locked=false;
+ document.getElementById("love").textContent=love;
+ document.getElementById("result").classList.add("hidden");
+ document.getElementById("start").classList.add("hidden");
+ document.getElementById("finish").classList.add("hidden");
+ document.getElementById("game").classList.remove("hidden");
+ selected=shuffle([...bank]).slice(0,20);
+ showQuestion();
+}
 
-never.addEventListener("click", function() {
+function showQuestion(){
+ locked=false;
+ const q=selected[index];
+ document.getElementById("number").textContent=
+ "Вопрос "+(index+1)+" из "+selected.length;
+ document.getElementById("bar").style.width=
+ (index/selected.length*100)+"%";
+ document.getElementById("question").textContent=q.q;
+ document.getElementById("feedback").textContent="";
+ const area=document.getElementById("answers");
+ area.innerHTML="";
+ const answers=q.a.map((a,i)=>({a,i}));
+ shuffle(answers).forEach(item=>{
+  const b=document.createElement("button");
+  b.textContent=item.a;
+  b.onclick=()=>answer(item.i);
+  area.appendChild(b);
+ });
+}
 
-    const maxX = Math.max(
-        0,
-        area.clientWidth - never.offsetWidth
-    );
-
-    const maxY = 140;
-
-    never.style.position = "absolute";
-
-    never.style.left =
-        Math.random() * maxX + "px";
-
-    never.style.top =
-        Math.random() * maxY + "px";
-
-});
-
+function answer(choice){
+ if(locked)return;
+ locked=true;
+ const q=selected[index];
+ if(q.c!==-1 && choice!==q.c){
+  love=Math.max(0,love-10);
+  document.getElementById("love").textContent=love;
+  document.getElementById("feedback").textContent="Неправильно! −10% 💔";
+ }else{
+  document.getElementById("feedback").textContent=
+   q.c===-1?"Хороший ответ! ❤️":"Правильно! ❤️";
+ }
+ if(love===0){
+  document.getElementById("game").classList.add("hidden");
+  document.getElementById("result").classList.remove("hidden");
+  return;
+ }
+ setTimeout(()=>{
+  index++;
+  if(index>=selected.length){
+   document.getElementById("game").classList.add("hidden");
+   document.getElementById("finish").classList.remove("hidden");
+   document.getElementById("score").textContent=
+    "Итоговый уровень любви: "+love+"% ❤️";
+  }else{
+   showQuestion();
+  }
+ },650);
+}
 </script>
-
 </body>
 </html>
