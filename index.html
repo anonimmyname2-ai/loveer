@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#120d25">
+<title>Для Карины ❤️</title>
+<style>
+:root{--cream:#fff6ee;--pink:#ffb6c8;--gold:#f8d99a}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Georgia,"Times New Roman",serif}
+body{color:var(--cream);background:radial-gradient(ellipse at 50% 0%,#63334e 0,#28182f 43%,#0c1023 100%);overflow:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.6;background-image:radial-gradient(2px 2px at 12% 18%,#fff 50%,transparent 60%),radial-gradient(1.5px 1.5px at 72% 12%,#fff 50%,transparent 60%),radial-gradient(2px 2px at 88% 42%,#fff 50%,transparent 60%),radial-gradient(1px 1px at 35% 72%,#fff 50%,transparent 60%),radial-gradient(2px 2px at 58% 88%,#fff 50%,transparent 60%);background-size:280px 240px;animation:twinkle 4s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.95;transform:translateY(5px)}}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.flake{position:absolute;top:-20px;color:#fff;opacity:.75;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) translateX(25px);opacity:.1}}
+main{min-height:100svh;display:grid;place-items:center;padding:18px}
+.book{width:min(700px,100%);min-height:min(700px,calc(100svh - 36px));display:flex;flex-direction:column;justify-content:space-between;text-align:center;padding:clamp(23px,5vw,52px) clamp(19px,7vw,65px);border:1px solid #ffffff38;border-radius:28px;background:linear-gradient(145deg,#ffffff1c,#ffffff09);box-shadow:0 24px 80px #0007,inset 0 1px #ffffff25;backdrop-filter:blur(12px);position:relative;overflow:hidden}
+.book:before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:#ff9bb51c;filter:blur(35px);top:-130px;left:-100px}
+.topline{font:11px Arial,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:#f4c9d5}
+.progress{height:3px;background:#ffffff20;border-radius:9px;margin:17px 0 0;overflow:hidden}
+.bar{height:100%;width:10%;background:linear-gradient(90deg,#f6b4c7,#f7dda3);transition:width .35s}
+.content{position:relative;display:flex;flex:1;flex-direction:column;justify-content:center;align-items:center;padding:20px 0;animation:appear .45s ease}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.emoji{font-size:clamp(38px,8vw,64px);margin-bottom:15px;filter:drop-shadow(0 8px 18px #0005)}
+h1{font-size:clamp(34px,8vw,58px);line-height:1.08;margin:0 0 18px;color:#ffe3e9;font-weight:normal}
+h2{font-size:clamp(26px,6vw,41px);line-height:1.16;font-weight:normal;color:#ffe3e9;margin:0 0 17px}
+p{font-size:clamp(16px,3.5vw,20px);line-height:1.58;color:#fff0f1;margin:0 auto;max-width:510px}
+.small{font:11px Arial,sans-serif;letter-spacing:2px;color:#e8bdca;text-transform:uppercase;margin-bottom:13px}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:10px;position:relative}
+button{border:1px solid #ffffff55;color:#fff8f3;background:#ffffff13;padding:12px 17px;border-radius:999px;font:14px Arial,sans-serif;cursor:pointer;transition:.2s}
+button:hover{background:#ffffff28;transform:translateY(-2px)}
+button:disabled{opacity:.25;cursor:default;transform:none}
+.next{background:linear-gradient(110deg,#c65e83,#a64d77);border:0;box-shadow:0 7px 22px #a64d7744}
+.count{font:11px Arial,sans-serif;color:#e8bdca;letter-spacing:2px;white-space:nowrap}
+.signature{color:var(--gold);font-style:italic;margin-top:20px;font-size:20px}
+.heartline{color:#f5b4c8;letter-spacing:8px;margin-top:17px;font-size:18px}
+@media(max-height:680px){.book{min-height:calc(100svh - 24px);padding-top:19px;padding-bottom:19px}.content{padding:10px 0}.emoji{margin-bottom:7px}p{line-height:1.42}.small{margin-bottom:8px}h2{margin-bottom:10px}}
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<main>
+<section class="book" aria-live="polite">
+<header><div class="topline">маленькая история, написанная от сердца</div><div class="progress"><div class="bar" id="bar"></div></div></header>
+<div class="content" id="content"></div>
+<footer class="controls">
+<button id="prev" disabled>← Назад</button><span class="count" id="count">01 / 09</span><button class="next" id="next">Дальше →</button>
+</footer>
+</section>
+</main>
+<script>
+const pages=[
+{e:"🎄",k:"для самого дорогого человека",t:"Карина,<br>это для тебя ❤️",p:"Я хотел подарить тебе не просто открытку, а несколько слов, которые давно живут у меня в сердце. Просто прочитай их не спеша."},
+{e:"✨",k:"о нашем пути",t:"Мы столько всего<br>прошли вместе…",p:"Были разные дни: счастливые, непростые, моменты, когда мы понимали друг друга не сразу. Но всё это — часть нашей истории. И я ценю каждый момент, который мы разделили."},
+{e:"🤍",k:"слова, которые важно сказать",t:"Прости меня…",p:"Прости меня за всё, чем я мог тебя обидеть, за резкие слова, ошибки и моменты, когда поступал неправильно. Я не хочу оправдываться. Мне важно признавать свои ошибки и становиться лучше. Ты заслуживаешь бережного отношения."},
+{e:"💗",k:"самое главное",t:"Я люблю тебя",p:"Люблю тебя не только в лёгкие и счастливые моменты. Ты очень дорога мне. Мне хочется заботиться о тебе, поддерживать тебя, радовать и чаще видеть твою улыбку."},
+{e:"🌙",k:"моё желание",t:"Давай беречь<br>то, что у нас есть",p:"Я не обещаю, что всё всегда будет идеально. Но я хочу учиться слышать тебя, разговаривать даже о сложном, меньше обижать и больше ценить. Мне хочется, чтобы рядом друг с другом нам было спокойно и хорошо."},
+{e:"🎁",k:"пожелание для тебя",t:"Пусть сбудется<br>всё хорошее",p:"Пусть новый год принесёт тебе много радости, здоровья, душевного спокойствия и исполнения желаний. Пусть рядом будут люди, которые искренне любят тебя и всегда поддержат."},
+{e:"🥂",k:"ещё немного от сердца",t:"Спасибо тебе",p:"Спасибо за твою улыбку, за тепло, за воспоминания и за всё хорошее, что между нами было. Даже если иногда нам непросто, я не хочу забывать, сколько прекрасного ты принесла в мою жизнь."},
+{e:"❤️",k:"и напоследок",t:"Ты очень важна<br>для меня, Карина",p:"Я хочу, чтобы впереди у нас было больше счастливых историй, искренних разговоров, объятий и поводов улыбаться. Пусть новый год станет для нас добрее и светлее."},
+{e:"💞",k:"с новым годом, любимая",t:"Я люблю тебя.<br>С Новым годом!",p:"Пусть эта маленькая открытка напомнит тебе, как много ты для меня значишь. Береги себя и свою улыбку. Я очень хочу, чтобы ты была счастлива.",s:"Твой человек ❤️"}
+];
+let current=0;
+const content=document.getElementById('content'),prev=document.getElementById('prev'),next=document.getElementById('next'),count=document.getElementById('count'),bar=document.getElementById('bar');
+function render(){const p=pages[current];content.style.animation='none';void content.offsetWidth;content.style.animation='';content.innerHTML=`<div class="emoji">${p.e}</div><div class="small">${p.k}</div><h2>${p.t}</h2><p>${p.p}</p>${p.s?`<div class="signature">${p.s}</div>`:''}<div class="heartline">♡ ♡ ♡</div>`;prev.disabled=current===0;next.textContent=current===pages.length-1?'↻ Сначала':'Дальше →';count.textContent=String(current+1).padStart(2,'0')+' / '+String(pages.length).padStart(2,'0');bar.style.width=((current+1)/pages.length*100)+'%';}
+prev.addEventListener('click',()=>{if(current>0){current--;render()}});
+next.addEventListener('click',()=>{current=current===pages.length-1?0:current+1;render()});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')next.click();if(e.key==='ArrowLeft')prev.click()});
+let startX=0;content.addEventListener('touchstart',e=>{startX=e.changedTouches[0].screenX},{passive:true});content.addEventListener('touchend',e=>{let dx=e.changedTouches[0].screenX-startX;if(Math.abs(dx)>55)(dx<0?next:prev).click()},{passive:true});
+const snow=document.getElementById('snow');for(let i=0;i<34;i++){const f=document.createElement('span');f.className='flake';f.textContent='❄';f.style.left=Math.random()*100+'%';f.style.fontSize=(8+Math.random()*12)+'px';f.style.animationDuration=(7+Math.random()*12)+'s';f.style.animationDelay=(-Math.random()*18)+'s';snow.appendChild(f)}
+render();
+</script>
+</body>
+</html>'''
+path = Path("/mnt/data/karina-new-year-card.html")
+path.write_text(html, encoding="utf-8")
+print("Обновлённая открытка готова:", path)
